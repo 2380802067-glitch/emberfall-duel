@@ -22,6 +22,12 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Emberfall Duel — Cards of the Ashen Court: a five-duel card battler campaign.
+// This entrypoint hands the static game/ build and its screenshots to the grader;
+// the game itself lives entirely under game/ (canvas, no libraries, no network).
+const ENTRY_TITLE = 'Emberfall Duel — Cards of the Ashen Court';
+console.log(`${ENTRY_TITLE}: copying game/ and screenshots/ to ${out}`);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
